@@ -84,7 +84,7 @@ function wb(z){
   AVERAGE:a=>sm(a,1),
   MIN:a=>ex(a,0),
   MAX:a=>ex(a,1),
-  COUNT:a=>{let p=0;for(const x of a){const q=rc(x);if(q){for(const u of co(q))if(typeof u=='number')p++}else{const u=ev(x);if(u!==null&&!Q(u)&&(typeof u!='string'||R.test(u)))p++}}return p},
+  COUNT:a=>{let p=0;for(const x of a){const q=rc(x);if(q){for(const u of co(q))if(typeof u=='number')p++}else{let u;try{u=ev(x)}catch(e){continue}if(u!==null&&!Q(u)&&(typeof u!='string'||R.test(u)))p++}}return p},
   IF:a=>{ac(a,2,3);const c=b(ev(a[0]));return c?ev(a[1]):a.length==3?ev(a[2]):false},
   VLOOKUP:a=>{const[u,q]=vq(a,3,4);const c=ia(a[2]);const p=a.length==4?b(ev(a[3])):true;if(c<1)throw E('#VALUE!');if(c>q[3]-q[1]+1)throw E('#REF!');const w=lk(u,co([2,q[1],q[2],q[1],q[4]]),p?1:0);if(w<0)throw E('#N/A');return v(q[1]+c-1,q[2]+w)},
   INDEX:a=>{ac(a,2,3);const q=rc(a[0]);if(!q)throw E('#VALUE!');let r=ia(a[1]),c=a.length==3?ia(a[2]):1;if(a.length==2&&q[2]==q[4]&&q[3]>q[1]){c=r;r=1}if(r<1||c<1)throw E('#VALUE!');if(r>q[4]-q[2]+1||c>q[3]-q[1]+1)throw E('#REF!');return v(q[1]+c-1,q[2]+r-1)},
